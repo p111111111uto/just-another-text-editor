@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  text-editor:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/client/node_modules
+      - /app/server/node_modules
+    restart: unless-stopped

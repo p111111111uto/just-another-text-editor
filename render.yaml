@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: just-another-text-editor
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: cd server && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
